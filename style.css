@@ -7,7 +7,7 @@
 body {
     background-color: #000000;
     color: #ffffff;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Segoe UI', sans-serif;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -16,7 +16,37 @@ body {
     padding: 20px;
 }
 
-/* Заголовок року */
+.navbar {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 30px;
+    padding: 8px 14px;
+    border: 1px solid #333;
+    border-radius: 10px;
+    background-color: #0a0a0a;
+}
+
+.navbar a {
+    color: #cccccc;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar a:hover {
+    background-color: #1a1a1a;
+    color: #ffffff;
+}
+
+.navbar a.active {
+    background-color: #ffffff;
+    color: #000000;
+}
+
 .year-title {
     font-size: 4rem;
     font-weight: bold;
@@ -26,7 +56,6 @@ body {
     color: #ffffff;
 }
 
-/* Головний контейнер (блок-обгортка) */
 .content-container {
     display: flex;
     flex-direction: row;
@@ -41,7 +70,10 @@ body {
     background-color: #0a0a0a;
 }
 
-/* Лівий блок - комірка для фото */
+.content-container-reverse {
+    flex-direction: row-reverse;
+}
+
 .photo-box {
     flex: 1;
     min-width: 250px;
@@ -61,7 +93,6 @@ body {
     object-fit: cover;
 }
 
-/* Правий блок - текст */
 .text-box {
     flex: 1.5;
     display: flex;
@@ -75,22 +106,111 @@ body {
     color: #f1f1f1;
 }
 
-.text-box p {
+.text-box p,
+.text-box ul,
+.text-box ol {
     font-size: 1.1rem;
     line-height: 1.6;
     color: #cccccc;
 }
 
-/* Адаптивність для мобільних пристроїв та малих екранів */
+.text-box ul,
+.text-box ol {
+    padding-left: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.years-grid {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    max-width: 1240px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.year-card {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 20px;
+    border: 1px solid #333;
+    border-radius: 12px;
+    background-color: #0a0a0a;
+}
+
+.year-card-number {
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #ffffff;
+}
+
+.years-grid .photo-box {
+    width: 100%;
+    min-width: 0;
+    flex: none;
+}
+
+.year-link-btn {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    color: #cccccc;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    padding: 10px 16px;
+    border: 1px solid #333;
+    border-radius: 6px;
+    background-color: #111;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.year-link-btn:hover {
+    background-color: #1a1a1a;
+    color: #ffffff;
+}
+
+@media (max-width: 960px) {
+    .years-grid {
+        flex-wrap: wrap;
+    }
+
+    .year-card {
+        flex: 1 1 calc(50% - 10px);
+    }
+}
+
 @media (max-width: 768px) {
-    .content-container {
-        flex-direction: column;
-        padding: 20px;
+    .navbar {
+        gap: 6px;
+        padding: 6px 10px;
+        margin-bottom: 20px;
+    }
+
+    .navbar a {
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+        padding: 6px 10px;
     }
 
     .year-title {
         font-size: 3rem;
         margin-bottom: 20px;
+    }
+
+    .content-container,
+    .content-container-reverse {
+        flex-direction: column;
+        padding: 20px;
     }
 
     .photo-box {
@@ -101,13 +221,18 @@ body {
     .text-box {
         text-align: center;
     }
-}
-.content-container-reverse {
-    flex-direction: row-reverse;
-}
 
-@media (max-width: 768px) {
-    .content-container-reverse {
+    .text-box ul,
+    .text-box ol {
+        text-align: left;
+    }
+
+    .years-grid {
         flex-direction: column;
+    }
+
+    .year-card {
+        flex: none;
+        width: 100%;
     }
 }
